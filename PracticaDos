@@ -1,0 +1,71 @@
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+public class PracticaDos extends javax.swing.JFrame {
+    public PracticaDos() {
+        initComponents();
+    }
+    
+    private void limpiarCampos() {
+        txtProducto.setText("");
+        txtCantidad.setText("");
+        txtPrecio.setText("");
+        txtClave.setText("");
+    }
+    
+    private void agregarRegistro() {
+        // aqui se obtiene el texto de los campos de la interfaz
+        String producto = txtProducto.getText();
+        String cantidad = txtCantidad.getText();
+        String precio = txtPrecio.getText();
+        String clave = txtClave.getText();
+
+        // muestra un mensaje si algún campo está vacío y manda el mensaje
+        if (producto.isEmpty() || cantidad.isEmpty() || precio.isEmpty() || clave.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "error, llene todos los campos", "Error", JOptionPane.ERROR_MESSAGE);
+            return; // Detiene la ejecución del método
+        }
+        DefaultTableModel modeloTabla = (DefaultTableModel) tablaInventario.getModel();
+        Object[] fila = new Object[]{producto, cantidad, precio, clave};
+
+        modeloTabla.addRow(fila);
+        
+        // Limpia los campos después de guardarlos
+        limpiarCampos();
+    }
+    
+    // Esta funcion se activa al hacer clic en el botón de guardar
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        agregarRegistro();
+    }                                        
+
+    // Esta funcion se activa al hacer clic en el botón nuevo
+    private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {                                       
+        limpiarCampos();
+    }                                      
+
+    public static void main(String args[]) {
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new PracticaDos().setVisible(true);
+            }
+        });
+    }
+
+    private javax.swing.JButton btnGuardar;
+    private javax.swing.JButton btnNuevo;
+    private javax.swing.JLabel lblCantidad;
+    private javax.swing.JLabel lblClave;
+    private javax.swing.JLabel lblPrecio;
+    private javax.swing.JLabel lblProducto;
+    private javax.swing.JScrollPane scrollTabla;
+    private javax.swing.JTable tablaInventario;
+    private javax.swing.JTextField txtCantidad;
+    private javax.swing.JTextField txtClave;
+    private javax.swing.JTextField txtPrecio;
+    private javax.swing.JTextField txtProducto;
+
+
+
+
+
+}
